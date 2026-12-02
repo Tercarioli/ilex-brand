@@ -86,16 +86,13 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 .protection-example svg {
   display: block;
   width: 100%;
-  background: var(--sky);
 }
 .protection-example--icon svg { max-width: 19rem; }
-.protection-example svg text { fill: var(--ink); font-size: 54px; font-weight: 550; }
-.protection-frame, .protection-bounds {
+.protection-frame {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--sky);
   vector-effect: non-scaling-stroke;
 }
-.protection-bounds { stroke-dasharray: 4 4; opacity: .55; }
 .protection-example figcaption { display: grid; gap: .15rem; }
 .protection-example figcaption strong { color: var(--ink); }
 .footer { display: flex; justify-content: end; padding-block: 1.5rem; }
