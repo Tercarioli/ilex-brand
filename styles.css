@@ -79,6 +79,7 @@ figure img { width: 100%; }
 figcaption, .draft { color: var(--muted); font-size: .875rem; }
 figcaption, .principle { margin-top: .55rem; }
 .principle { max-width: 48ch; font: clamp(1.2rem, 2.7vw, 1.8rem)/1.3 Georgia, serif; }
+.idea-illustration { margin-top: var(--section-space); }
 .footer { display: flex; justify-content: end; padding-block: 1.5rem; }
 
 @media (max-width: 42rem) {
