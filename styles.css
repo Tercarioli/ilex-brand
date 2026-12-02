@@ -128,9 +128,11 @@ figcaption, .draft + .principle { margin-top: .55rem; }
   background: var(--paper);
   cursor: zoom-in;
 }
-.idea-sample--sky { background: var(--sky); }
-.idea-sample--green { background: #dbe7c4; }
-.idea-sample img { width: 100%; }
+.idea-thumbnails--color { max-width: none; }
+.idea-sample img { width: 100%; background: var(--paper); }
+.idea-sample--band img { background: linear-gradient(var(--paper) 64%, #bfff60 64%); }
+.idea-sample span { display: block; padding: .55rem; color: var(--ink); }
+.idea-palette { margin-top: 1.25rem; }
 .idea-sample:hover { border-color: var(--ink); }
 .idea-sample:focus-visible, .idea-lightbox button:focus-visible {
   outline: 2px solid var(--ink);

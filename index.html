@@ -64,14 +64,24 @@
           </div>
           <div class="idea-examples">
             <h3>y luego pintamos</h3>
-            <div class="idea-thumbnails">
-              <button class="idea-sample idea-sample--sky" type="button" aria-label="Ampliar: Hojas sobre celeste" aria-haspopup="dialog">
-                <img src="assets/detalle-hojas.png" width="840" height="680" loading="lazy" alt="Hojas sobre celeste">
+            <div class="idea-thumbnails idea-thumbnails--color">
+              <button class="idea-sample idea-sample--band" type="button" aria-label="Ampliar: Color en el fondo" aria-haspopup="dialog">
+                <img src="assets/ilustracion-botanica.png" width="2386" height="1242" loading="lazy" alt="Color en el fondo">
+                <span>Color en el fondo</span>
               </button>
-              <button class="idea-sample idea-sample--green" type="button" aria-label="Ampliar: Ramas sobre verde claro" aria-haspopup="dialog">
-                <img src="assets/detalle-ramas.png" width="840" height="680" loading="lazy" alt="Ramas sobre verde claro">
+              <button class="idea-sample" type="button" aria-label="Ampliar: Color dentro de las plantas" aria-haspopup="dialog">
+                <img src="assets/idea-plantas-rellenas.png" width="1193" height="621" loading="lazy" alt="Color dentro de las plantas">
+                <span>Color dentro de las plantas</span>
               </button>
             </div>
+          </div>
+          <div class="idea-examples">
+            <h3>Un mismo trazo, distintas paletas</h3>
+            <p>El verde petróleo sostiene el dibujo y la firma. Podemos cambiar el celeste por verde lima, amarillo o naranja y llevar ese acento al fondo, al interior de las plantas o a ambos. Así, cada variante tiene su propio color y sigue siendo reconocible como Yerbalia.</p>
+            <figure class="idea-palette">
+              <img src="assets/idea-paleta.png" width="1640" height="560" loading="lazy"
+                   alt="Exploración del logotipo Yerbalia sobre fondos neutro, verde lima, verde petróleo y celeste.">
+            </figure>
           </div>
         </div>
       </section>
@@ -178,7 +188,9 @@
         const image = sample.querySelector('img');
         previewImage.src = image.src;
         previewImage.alt = image.alt;
-        previewImage.style.backgroundColor = getComputedStyle(sample).backgroundColor;
+        previewImage.width = Number(image.getAttribute('width'));
+        previewImage.height = Number(image.getAttribute('height'));
+        previewImage.style.background = getComputedStyle(image).background;
         previewTitle.textContent = image.alt;
         preview.showModal();
       });
