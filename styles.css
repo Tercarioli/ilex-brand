@@ -1,0 +1,73 @@
+:root {
+  --ink: #193f42;
+  --muted: #496164;
+  --sky: #8dd6ff;
+  --paper: #f8f6f1;
+  --line: #b9c7c4;
+  --content-width: 71rem;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+a { color: inherit; }
+a:hover { text-decoration-thickness: .14em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, p, figure { margin: 0; }
+.wrap { width: min(var(--content-width), calc(100% - 4rem)); margin-inline: auto; }
+.skip-link { position: absolute; top: .75rem; left: 1rem; padding: .5rem 1rem; background: var(--paper); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.hero { background: var(--sky); }
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid currentColor;
+}
+.masthead h1 { font-size: 1rem; font-weight: 600; }
+.hero-art { display: grid; min-height: clamp(20rem, 47vw, 36rem); place-items: center; }
+.hero-art img { width: min(100%, 60rem); }
+.guide-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  gap: 2.5rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+.guide-row h2 { font-size: 1.125rem; font-weight: 650; line-height: 1.25; }
+.chapter-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem 2rem;
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+.chapter-links li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+figure img { width: 100%; }
+figcaption, .draft { color: var(--muted); font-size: .875rem; }
+figcaption, .principle { margin-top: .55rem; }
+.principle { max-width: 48ch; font: clamp(1.2rem, 2.7vw, 1.8rem)/1.3 Georgia, serif; }
+.footer { display: flex; justify-content: end; padding-block: 1.5rem; }
+
+@media (max-width: 42rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .hero-art { min-height: 17rem; }
+  .guide-row { grid-template-columns: 1fr; gap: .75rem; }
+  .chapter-links { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .wrap { width: 100%; }
+  .hero { print-color-adjust: exact; }
+  .hero-art { min-height: 0; }
+  .masthead a, .footer, .skip-link { display: none; }
+  .guide-row { break-inside: avoid; }
+}
