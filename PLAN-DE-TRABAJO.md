@@ -1,10 +1,10 @@
 # Yerbalia — Plan de trabajo
 
-Primera presentación del manual de identidad visual en diez láminas. La firma con el símbolo ovalado sobre el nombre es el punto de partida aprobado. Las demás decisiones se presentan para validación.
+Primera presentación del manual de identidad visual con portada y diez secciones. La firma con el símbolo ovalado sobre el nombre es el punto de partida aprobado. Las demás decisiones se presentan para validación.
 
 | Lámina | Contenido y criterio |
 | --- | --- |
-| 01. Portada | Presentar la firma aprobada en verde petróleo sobre celeste. |
+| 01. Introducción | Presentar el dibujo a mano del logotipo, el posicionamiento en yerbas medicinales y el propósito del sistema visual. |
 | 02. Idea visual | Enlazar la yerba mate y las hierbas del brief con el dibujo botánico. Redactar una frase breve y acompañarla con una ilustración protagonista. |
 | 03. Firma principal | Documentar la composición aprobada, con el símbolo ovalado sobre el nombre. Conservar proporciones y alineación. Tratar el descriptor de los bocetos como texto de apoyo a validar. |
 | 04. Versiones secundarias | Proponer el nombre solo para formatos bajos o apaisados y el óvalo solo para espacios compactos donde el contexto identifique la marca. Mostrar un uso para cada uno. |
