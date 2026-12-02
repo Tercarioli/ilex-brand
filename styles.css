@@ -130,6 +130,7 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 }
 .idea-thumbnails--color { max-width: none; }
 .idea-sample img { width: 100%; background: var(--paper); }
+.idea-thumbnails:not(.idea-thumbnails--color) img { aspect-ratio: 21 / 17; object-fit: cover; }
 .idea-sample--band img { background: linear-gradient(var(--paper) 64%, #bfff60 64%); }
 .idea-sample span { display: block; padding: .55rem; color: var(--ink); }
 .idea-palette { margin-top: 1.25rem; }
