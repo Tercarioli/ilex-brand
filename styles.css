@@ -82,6 +82,22 @@ figcaption, .draft { color: var(--muted); font-size: .875rem; }
 figcaption, .draft + .principle { margin-top: .55rem; }
 .principle { max-width: 48ch; font: clamp(1.2rem, 2.7vw, 1.8rem)/1.3 Georgia, serif; }
 .idea-illustration { margin-top: var(--section-space); }
+.protection { display: grid; gap: var(--section-space); }
+.protection-example svg {
+  display: block;
+  width: 100%;
+  background: var(--sky);
+}
+.protection-example--icon svg { max-width: 19rem; }
+.protection-example svg text { fill: var(--ink); font-size: 54px; font-weight: 550; }
+.protection-frame, .protection-bounds {
+  fill: none;
+  stroke: var(--ink);
+  vector-effect: non-scaling-stroke;
+}
+.protection-bounds { stroke-dasharray: 4 4; opacity: .55; }
+.protection-example figcaption { display: grid; gap: .15rem; }
+.protection-example figcaption strong { color: var(--ink); }
 .footer { display: flex; justify-content: end; padding-block: 1.5rem; }
 
 @media (max-width: 42rem) {
