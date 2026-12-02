@@ -51,6 +51,28 @@
                  alt="Composición botánica de hojas y tallos dibujados en verde petróleo.">
             <figcaption><small>*Todavía no es la ilustración final.</small></figcaption>
           </figure>
+          <div class="idea-examples">
+            <h3>Siempre dibujamos con líneas</h3>
+            <div class="idea-thumbnails">
+              <button class="idea-sample" type="button" aria-label="Ampliar: Hojas en línea" aria-haspopup="dialog">
+                <img src="assets/detalle-hojas.png" width="840" height="680" loading="lazy" alt="Hojas en línea">
+              </button>
+              <button class="idea-sample" type="button" aria-label="Ampliar: Ramas en línea" aria-haspopup="dialog">
+                <img src="assets/detalle-ramas.png" width="840" height="680" loading="lazy" alt="Ramas en línea">
+              </button>
+            </div>
+          </div>
+          <div class="idea-examples">
+            <h3>y luego pintamos</h3>
+            <div class="idea-thumbnails">
+              <button class="idea-sample idea-sample--sky" type="button" aria-label="Ampliar: Hojas sobre celeste" aria-haspopup="dialog">
+                <img src="assets/detalle-hojas.png" width="840" height="680" loading="lazy" alt="Hojas sobre celeste">
+              </button>
+              <button class="idea-sample idea-sample--green" type="button" aria-label="Ampliar: Ramas sobre verde claro" aria-haspopup="dialog">
+                <img src="assets/detalle-ramas.png" width="840" height="680" loading="lazy" alt="Ramas sobre verde claro">
+              </button>
+            </div>
+          </div>
         </div>
       </section>
       <section class="guide-row" id="firma-principal">
@@ -137,5 +159,34 @@
       <footer class="footer"><a href="#inicio">Volver al inicio ↑</a></footer>
     </div>
   </main>
+  <dialog class="idea-lightbox" aria-labelledby="idea-preview-title">
+    <header>
+      <h2 id="idea-preview-title"></h2>
+      <form method="dialog">
+        <button type="submit" autofocus>Cerrar</button>
+      </form>
+    </header>
+    <img width="840" height="680" alt="">
+  </dialog>
+  <script>
+    const preview = document.querySelector('.idea-lightbox');
+    const previewImage = preview.querySelector('img');
+    const previewTitle = preview.querySelector('h2');
+
+    for (const sample of document.querySelectorAll('.idea-sample')) {
+      sample.addEventListener('click', () => {
+        const image = sample.querySelector('img');
+        previewImage.src = image.src;
+        previewImage.alt = image.alt;
+        previewImage.style.backgroundColor = getComputedStyle(sample).backgroundColor;
+        previewTitle.textContent = image.alt;
+        preview.showModal();
+      });
+    }
+
+    preview.addEventListener('click', (event) => {
+      if (event.target === preview) preview.close();
+    });
+  </script>
 </body>
 </html>

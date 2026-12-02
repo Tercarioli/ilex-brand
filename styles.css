@@ -113,3 +113,57 @@ figcaption, .draft + .principle { margin-top: .55rem; }
   .masthead a, .footer, .skip-link { display: none; }
   .guide-row { break-inside: avoid; }
 }
+
+.idea-examples { margin-top: var(--section-space); }
+.idea-examples h3 { margin: 0 0 .85rem; font-size: 1.125rem; font-weight: 550; }
+.idea-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.25rem);
+  max-width: 31rem;
+}
+.idea-sample {
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  cursor: zoom-in;
+}
+.idea-sample--sky { background: var(--sky); }
+.idea-sample--green { background: #dbe7c4; }
+.idea-sample img { width: 100%; }
+.idea-sample:hover { border-color: var(--ink); }
+.idea-sample:focus-visible, .idea-lightbox button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.idea-lightbox {
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.idea-lightbox::backdrop { background: rgb(25 63 66 / 65%); }
+.idea-lightbox header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: 1rem;
+}
+.idea-lightbox h2 { font-size: 1rem; font-weight: 550; }
+.idea-lightbox button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.idea-lightbox img {
+  width: auto;
+  max-height: calc(100dvh - 6rem);
+  object-fit: contain;
+}
