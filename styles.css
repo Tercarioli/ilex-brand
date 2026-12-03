@@ -192,6 +192,11 @@ figcaption, .draft + .principle { margin-top: .55rem; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: .85rem;
 }
+.palette-grid--secondary {
+  grid-template-columns: repeat(2, minmax(0, 9rem));
+  margin-top: .85rem;
+}
+.palette-grid--secondary .palette-swatch { min-height: 2.75rem; }
 .palette-color {
   display: grid;
   padding: 0;
