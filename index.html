@@ -108,33 +108,27 @@
         <div class="logo-versions">
           <figure>
             <img src="assets/secundarios/logotipo.png" width="922" height="131" loading="lazy"
-                 alt="Yerbalia en una línea">
-            <figcaption>Logotipo solo</figcaption>
+                 alt="Yerbalia en una línea" title="Logotipo solo">
           </figure>
           <figure>
             <img src="assets/secundarios/firma-horizontal.png" width="1177" height="151" loading="lazy"
-                 alt="Isotipo a la izquierda de Yerbalia">
-            <figcaption>Firma horizontal</figcaption>
+                 alt="Isotipo a la izquierda de Yerbalia" title="Firma horizontal">
           </figure>
           <figure>
             <img src="assets/secundarios/firma-apilada.png" width="1011" height="890" loading="lazy"
-                 alt="Yerbalia en tres líneas con la marca Ilex y la indicación de peso">
-            <figcaption>Firma apilada</figcaption>
+                 alt="Yerbalia en tres líneas con la marca Ilex y la indicación de peso" title="Firma apilada">
           </figure>
           <figure>
             <img src="assets/secundarios/isotipo.png" width="964" height="722" loading="lazy"
-                 alt="Símbolo de Yerbalia dentro de un óvalo">
-            <figcaption>Isotipo</figcaption>
+                 alt="Símbolo de Yerbalia dentro de un óvalo" title="Isotipo">
           </figure>
           <figure>
             <img src="assets/secundarios/sello-circular.png" width="532" height="550" loading="lazy"
-                 alt="Símbolo rodeado por el texto Yerba Mate Medicinal y Yerbalia">
-            <figcaption>Sello circular</figcaption>
+                 alt="Símbolo rodeado por el texto Yerba Mate Medicinal y Yerbalia" title="Sello circular">
           </figure>
           <figure>
             <img src="assets/secundarios/sello-mini.png" width="762" height="553" loading="lazy"
-                 alt="Yerbalia en dos líneas dentro de un óvalo">
-            <figcaption>Sello mini</figcaption>
+                 alt="Yerbalia en dos líneas dentro de un óvalo" title="Sello mini">
           </figure>
         </div>
       </section>
@@ -190,7 +184,46 @@
       </section>
       <section class="guide-row" id="paleta">
         <h2>Paleta cromática</h2>
-        <p class="draft">Por desarrollar.</p>
+        <div>
+          <div class="palette-grid">
+            <button class="palette-color" type="button" aria-label="Copiar #1B4345, Verde Ilex">
+              <span class="palette-swatch" style="--swatch: #1B4345" aria-hidden="true"></span>
+              <span class="palette-details">
+                <strong>Verde Ilex</strong>
+                <span class="palette-code"><code>#1B4345</code><span aria-hidden="true">Copiar</span></span>
+              </span>
+            </button>
+            <button class="palette-color" type="button" aria-label="Copiar #BEFF61, Verde lima">
+              <span class="palette-swatch" style="--swatch: #BEFF61" aria-hidden="true"></span>
+              <span class="palette-details">
+                <strong>Verde lima</strong>
+                <span class="palette-code"><code>#BEFF61</code><span aria-hidden="true">Copiar</span></span>
+              </span>
+            </button>
+            <button class="palette-color" type="button" aria-label="Copiar #8DD6FF, Celeste">
+              <span class="palette-swatch" style="--swatch: #8DD6FF" aria-hidden="true"></span>
+              <span class="palette-details">
+                <strong>Celeste</strong>
+                <span class="palette-code"><code>#8DD6FF</code><span aria-hidden="true">Copiar</span></span>
+              </span>
+            </button>
+            <button class="palette-color" type="button" aria-label="Copiar #F8F6F2, Marfil">
+              <span class="palette-swatch" style="--swatch: #F8F6F2" aria-hidden="true"></span>
+              <span class="palette-details">
+                <strong>Marfil</strong>
+                <span class="palette-code"><code>#F8F6F2</code><span aria-hidden="true">Copiar</span></span>
+              </span>
+            </button>
+            <button class="palette-color" type="button" aria-label="Copiar #DDB576, Ocre">
+              <span class="palette-swatch" style="--swatch: #DDB576" aria-hidden="true"></span>
+              <span class="palette-details">
+                <strong>Ocre</strong>
+                <span class="palette-code"><code>#DDB576</code><span aria-hidden="true">Copiar</span></span>
+              </span>
+            </button>
+          </div>
+          <p class="palette-status" role="status"></p>
+        </div>
       </section>
       <section class="guide-row" id="tipografia">
         <h2>Sistema tipográfico</h2>
@@ -220,6 +253,19 @@
     <img width="840" height="680" alt="">
   </dialog>
   <script>
+    const paletteStatus = document.querySelector('.palette-status');
+    for (const color of document.querySelectorAll('.palette-color')) {
+      color.addEventListener('click', async () => {
+        const code = color.querySelector('code').textContent;
+        try {
+          await navigator.clipboard.writeText(code);
+          paletteStatus.textContent = code + ' copiado.';
+        } catch {
+          paletteStatus.textContent = 'Copiá el código manualmente: ' + code;
+        }
+      });
+    }
+
     const preview = document.querySelector('.idea-lightbox');
     const previewImage = preview.querySelector('img');
     const previewTitle = preview.querySelector('h2');
