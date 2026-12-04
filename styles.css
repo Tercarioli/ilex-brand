@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("assets/fuentes/bricolage-grotesque.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
   --ink: #193f42;
   --muted: #496164;
@@ -476,3 +483,26 @@ figcaption, .draft + .principle { margin-top: .55rem; }
   background: var(--sky);
 }
 @media (max-width: 54rem) { .pack-layout { grid-template-columns: 1fr; } }
+
+.type-system {
+  display: grid;
+  gap: var(--section-space);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.type-signature {
+  max-width: 15rem;
+  min-height: 7rem;
+  object-fit: contain;
+  object-position: left center;
+}
+.type-specimen {
+  display: grid;
+  align-content: center;
+  min-height: 7rem;
+  color: var(--ink);
+  font: 400 1rem/1.25 "Bricolage Grotesque", system-ui, sans-serif;
+}
+.type-specimen strong { font-size: clamp(1.5rem, 3.6vw, 2.35rem); font-weight: 700; }
+.type-specimen span:last-child { margin-top: .32rem; font-size: .82rem; }
+.type-system h3 { margin: 0 0 .28rem; color: var(--ink); font-size: 1rem; }
+@media (max-width: 42rem) { .type-system { grid-template-columns: 1fr; } }
