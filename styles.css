@@ -96,6 +96,11 @@ section.guide-row > h2 { color: var(--sky); }
   text-decoration: none;
 }
 .toolkit-download:hover { background: #fff; }
+.chapter-links a[aria-current="location"] {
+  font-weight: 650;
+  text-decoration-color: var(--sky);
+  text-decoration-thickness: .16em;
+}
 .chapter-links li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
 figure img { width: 100%; }
 figcaption, .draft { color: var(--muted); font-size: .875rem; }
@@ -132,7 +137,28 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 }
 .protection-example figcaption { display: grid; gap: .15rem; }
 .protection-example figcaption strong { color: var(--ink); }
-.footer { display: flex; justify-content: end; padding-block: 1.5rem; }
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 2rem;
+  padding-block: var(--section-space);
+}
+.footer-brand, .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+}
+.footer-brand img { width: 8rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.footer-links a { font-size: .875rem; text-underline-offset: .22em; }
+@media (prefers-reduced-motion: no-preference) {
+  .footer-links a span { transition: transform 160ms ease; }
+  .footer-links a:first-child:is(:hover, :focus-visible) span { transform: translateY(-2px); }
+  .footer-links a:last-child:is(:hover, :focus-visible) span { transform: translateY(2px); }
+}
 
 @media (max-width: 42rem) {
   .hero-art { min-height: clamp(18rem, 81vw, 25rem); }
@@ -506,3 +532,11 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 .type-specimen span:last-child { margin-top: .32rem; font-size: .82rem; }
 .type-system h3 { margin: 0 0 .28rem; color: var(--ink); font-size: 1rem; }
 @media (max-width: 42rem) { .type-system { grid-template-columns: 1fr; } }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  #aplicaciones :is(.post, .insert)::before,
+  #aplicaciones .closure-mark {
+    transition: background-color 180ms ease;
+  }
+}
