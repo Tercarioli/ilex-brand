@@ -83,13 +83,13 @@ section.guide-row > h2 { color: var(--sky); }
   margin-top: 1rem;
   padding: .5rem .85rem;
   border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--sky);
+  color: var(--ink);
   font-size: .875rem;
   font-weight: 550;
   text-decoration: none;
 }
-.toolkit-download:hover { background: var(--paper); color: var(--ink); }
+.toolkit-download:hover { background: #fff; }
 .chapter-links li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
 figure img { width: 100%; }
 figcaption, .draft { color: var(--muted); font-size: .875rem; }
