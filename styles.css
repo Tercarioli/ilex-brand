@@ -75,6 +75,21 @@ section.guide-row > h2 { color: var(--sky); }
   padding-inline-start: 1.5rem;
 }
 .chapter-links a { display: block; padding-block: .6rem; text-underline-offset: .22em; }
+.toolkit-download {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .875rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+.toolkit-download:hover { background: var(--paper); color: var(--ink); }
 .chapter-links li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
 figure img { width: 100%; }
 figcaption, .draft { color: var(--muted); font-size: .875rem; }
