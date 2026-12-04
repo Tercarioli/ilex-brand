@@ -33,7 +33,6 @@
           <li><a href="#proteccion">Protección y tamaño mínimo</a></li>
           <li><a href="#paleta">Paleta cromática</a></li>
           <li><a href="#tipografia">Sistema tipográfico</a></li>
-          <li><a href="#ilustracion">Ilustración botánica</a></li>
           <li><a href="#aplicaciones">Dirección gráfica</a></li>
           <li><a href="#packaging">Packaging</a></li>
         </ol>
@@ -227,13 +226,6 @@
         <h2>Sistema tipográfico</h2>
         <p class="draft">Por desarrollar.</p>
       </section>
-      <section class="guide-row" id="ilustracion">
-        <h2>Ilustración botánica</h2>
-        <div>
-          <p class="draft">Principio propuesto</p>
-          <p class="principle">Usá detalles interiores selectivos y cuidá que el contorno siga siendo legible. Para las reglas de trazo y color, consultá <a href="#idea-visual">Dirección Visual</a>.</p>
-        </div>
-      </section>
       <section class="guide-row" id="aplicaciones">
         <h2>Dirección gráfica</h2>
         <div>
@@ -294,21 +286,23 @@
             <a class="pack-art-link" href="assets/packaging/yerbalia-frente.png">Ver el frente en detalle</a>
           </div>
           <figure class="pack-viewer">
-            <div class="pack-stage" data-pack-stage>
+            <div class="pack-stage" data-pack-stage role="group" aria-label="Envase giratorio. Usá las flechas izquierda y derecha para girar.">
               <div class="pack-model" data-pack-model>
                 <img class="pack-face pack-front" src="assets/packaging/yerbalia-frente.png"
                      width="1143" height="1482" alt="Frente del envase Yerbalia, variedad Presión Alta, 250 g" draggable="false">
-                <span class="pack-face pack-left" aria-hidden="true"></span>
-                <span class="pack-face pack-right" aria-hidden="true"></span>
+                <div class="pack-face pack-left pack-side" aria-hidden="true">
+                  <img src="assets/secundarios/sello-circular.png" alt="" draggable="false">
+                  <strong>Yerba mate medicinal</strong>
+                  <span>Presión Alta<br>250 g</span>
+                </div>
+                <div class="pack-face pack-right pack-side" aria-hidden="true">
+                  <img src="assets/secundarios/sello-mini.png" alt="" draggable="false">
+                  <strong>Mezcla de hierbas</strong>
+                  <span>Ñandypá<br>Jaguareté ka’a<br>Kokũ<br>Kapi’i Cedrón<br>Menta’i</span>
+                </div>
                 <span class="pack-face pack-top" aria-hidden="true"></span>
               </div>
             </div>
-            <div class="pack-controls" hidden>
-              <label for="pack-angle">Girá el envase</label>
-              <input id="pack-angle" type="range" min="-65" max="65" value="-24">
-              <button type="button" data-pack-reset>Ver de frente</button>
-            </div>
-            <figcaption>Frente original sobre un volumen de referencia.</figcaption>
           </figure>
         </div>
       </section>
@@ -360,21 +354,24 @@
     });
     const packStage = document.querySelector('[data-pack-stage]');
     const packModel = document.querySelector('[data-pack-model]');
-    const packAngle = document.querySelector('#pack-angle');
-    const packControls = document.querySelector('.pack-controls');
+    let packAngle = -24;
     let packDrag;
 
     function rotatePack(angle) {
-      packAngle.value = Math.round(angle);
-      packModel.style.setProperty('--pack-angle', packAngle.value + 'deg');
+      packAngle = Math.max(-65, Math.min(65, angle));
+      packModel.style.setProperty('--pack-angle', packAngle + 'deg');
     }
 
-    packAngle.addEventListener('input', () => rotatePack(packAngle.valueAsNumber));
-    document.querySelector('[data-pack-reset]').addEventListener('click', () => rotatePack(0));
+    packStage.addEventListener('keydown', (event) => {
+      const angles = { ArrowLeft: packAngle - 10, ArrowRight: packAngle + 10, Home: 0 };
+      if (!Object.hasOwn(angles, event.key)) return;
+      event.preventDefault();
+      rotatePack(angles[event.key]);
+    });
 
     packStage.addEventListener('pointerdown', (event) => {
       if (!event.isPrimary || event.button !== 0) return;
-      packDrag = { id: event.pointerId, x: event.clientX, angle: packAngle.valueAsNumber };
+      packDrag = { id: event.pointerId, x: event.clientX, angle: packAngle };
       packStage.setPointerCapture(event.pointerId);
       packStage.classList.add('is-dragging');
     });
@@ -386,7 +383,7 @@
       packDrag = undefined;
       packStage.classList.remove('is-dragging');
     });
-    packControls.hidden = false;
+    packStage.tabIndex = 0;
     packStage.classList.add('is-interactive');
   </script>
 </body>
