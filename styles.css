@@ -291,7 +291,13 @@ figcaption, .draft + .principle { margin-top: .55rem; }
   background: var(--sky);
   z-index: -1;
 }
-#aplicaciones #post-una-tinta:checked ~ .post::before { background: transparent; }
+#aplicaciones:has(#post-una-tinta:checked) :is(.post, .insert)::before {
+  background: transparent;
+}
+#aplicaciones:has(#post-una-tinta:checked) .closure-mark {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
 #aplicaciones .post-title {
   display: block;
   font-size: clamp(1.6rem,11cqw,4.6rem);
