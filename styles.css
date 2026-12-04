@@ -229,3 +229,177 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 .palette-code { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .5rem; }
 .palette-code, .palette-status { color: var(--muted); font-size: .8rem; }
 .palette-status { margin-top: .6rem; min-height: 1.55em; }
+
+#aplicaciones .direction-work {
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+  gap: clamp(1.4rem,4vw,3.5rem);
+  align-items: start;
+  margin-top: 2rem;
+}
+#aplicaciones .direction-details {
+  display: grid;
+  gap: 2.5rem;
+}
+#aplicaciones fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+#aplicaciones legend {
+  font-size: .85rem;
+  margin-bottom: .55rem;
+}
+#aplicaciones fieldset input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+#aplicaciones fieldset label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .9rem;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  margin-right: .3rem;
+}
+#aplicaciones fieldset input:checked + label {
+  background: var(--ink);
+  color: var(--paper);
+}
+#aplicaciones fieldset input:focus-visible + label {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+#aplicaciones .post {
+  container-type: inline-size;
+  aspect-ratio: 4/5;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+#aplicaciones .post::before {
+  content: '';
+  position: absolute;
+  inset: 41% 0 0;
+  background: var(--sky);
+  z-index: -1;
+}
+#aplicaciones #post-una-tinta:checked ~ .post::before { background: transparent; }
+#aplicaciones .post-title {
+  display: block;
+  font-size: clamp(1.6rem,11cqw,4.6rem);
+  max-width: 11ch;
+  margin: 12% 0 0 9%;
+}
+#aplicaciones .post img:not(.direction-wordmark) {
+  position: absolute;
+  width: 106%;
+  left: -3%;
+  height: 62%;
+  object-fit: contain;
+  top: 30%;
+  z-index: -1;
+}
+#aplicaciones .post .direction-wordmark {
+  position: absolute;
+  width: 24%;
+  right: 8%;
+  bottom: 7%;
+  height: auto;
+  left: auto;
+  top: auto;
+  z-index: 1;
+}
+#aplicaciones .closure {
+  aspect-ratio: 1.48;
+  background: #eeece5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#aplicaciones .fold {
+  width: 73%;
+  height: 75%;
+  background: var(--paper);
+  transform: rotate(-7deg);
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-shadow: 0 12px 24px #1b43452b;
+}
+#aplicaciones .fold::before {
+  content: '';
+  position: absolute;
+  top: 42%;
+  inset-inline: 0;
+  border-top: 1px solid #1b43452b;
+}
+#aplicaciones .closure-mark {
+  display: grid;
+  place-items: center;
+  width: 29%;
+  aspect-ratio: 1;
+  background: #beff61;
+  border-radius: 50%;
+  position: relative;
+}
+#aplicaciones .closure-mark img { width: 73%; }
+#aplicaciones .insert {
+  container-type: inline-size;
+  aspect-ratio: 1.48;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 9%;
+}
+#aplicaciones .insert::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 69%;
+  background: #ddb576;
+  z-index: -1;
+}
+#aplicaciones .insert-title {
+  display: block;
+  font-size: 12cqw;
+  max-width: 8ch;
+}
+#aplicaciones .insert .direction-wordmark {
+  position: absolute;
+  bottom: 12%;
+  left: 9%;
+  width: 25%;
+}
+#aplicaciones .insert img:not(.direction-wordmark) {
+  position: absolute;
+  right: 6%;
+  top: 37%;
+  width: 18%;
+}
+#aplicaciones :is(.post-title, .insert-title) {
+  font-family:  Georgia, serif;
+  font-weight:  400;
+  letter-spacing:  -.055em;
+  line-height:  1;
+}
+#aplicaciones figcaption h3 {
+  margin:  0;
+  color:  var(--ink);
+  font-size:  1rem;
+}
+#aplicaciones figcaption p { margin-top:  .2rem; }
+.direction-pack {
+  margin-top:  var(--section-space);
+  max-width:  29rem;
+}
+.direction-pack img { border:  1px solid var(--line); }
+@media (max-width: 54rem) { #aplicaciones .direction-work { grid-template-columns: 1fr; } }
