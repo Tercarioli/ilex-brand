@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Manual de identidad visual de Yerbalia.">
   <title>Yerbalia · Manual de identidad visual</title>
-  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="assets/favicon.png" data-one-ink="assets/favicon-una-tinta.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="inicio">
@@ -311,17 +311,17 @@
           <div class="direction-digital">
             <figure>
               <div class="favicon-preview">
-                <img src="assets/favicon.png" width="64" height="64" alt="" loading="lazy">
+                <img src="assets/favicon.png" data-one-ink="assets/favicon-una-tinta.png" width="64" height="64" alt="" loading="lazy">
                 <span>Yerbalia</span>
               </div>
               <figcaption><h3>Favicon</h3></figcaption>
             </figure>
             <figure>
-              <img class="avatar-preview" src="assets/direccion-grafica/avatar-yerbalia.png" width="512" height="512"
-                   alt="Isotipo de Yerbalia en Verde Ilex sobre Cyan Medicinal" loading="lazy">
+              <img class="avatar-preview" src="assets/direccion-grafica/avatar-yerbalia.png" data-one-ink="assets/direccion-grafica/avatar-yerbalia-una-tinta.png" width="512" height="512"
+                   alt="Sello circular de yerba mate medicinal de Yerbalia" loading="lazy">
               <figcaption>
                 <h3>Avatar para redes sociales</h3>
-                <a href="assets/direccion-grafica/avatar-yerbalia.png" download>Descargar avatar PNG</a>
+                <a href="assets/direccion-grafica/avatar-yerbalia.png" data-one-ink="assets/direccion-grafica/avatar-yerbalia-una-tinta.png" download>Descargar avatar PNG</a>
               </figcaption>
             </figure>
           </div>
@@ -376,6 +376,21 @@
     <img width="840" height="680" alt="">
   </dialog>
   <script>
+    const oneInk = document.querySelector('#post-una-tinta');
+    const digitalVariants = Array.from(document.querySelectorAll('[data-one-ink]'), (element) => {
+      const attribute = element.matches('img') ? 'src' : 'href';
+      return { element, attribute, color: element.getAttribute(attribute) };
+    });
+
+    function updateDigitalVariants() {
+      for (const { element, attribute, color } of digitalVariants) {
+        element.setAttribute(attribute, oneInk.checked ? element.dataset.oneInk : color);
+      }
+    }
+
+    document.querySelector('#aplicaciones fieldset').addEventListener('change', updateDigitalVariants);
+    updateDigitalVariants();
+
     const chapters = Array.from(document.querySelectorAll('.chapter-links a'), (link) => ({
       link,
       section: document.querySelector(link.hash)
