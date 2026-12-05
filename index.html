@@ -261,21 +261,21 @@
       <section class="guide-row" id="aplicaciones">
         <h2>Dirección gráfica</h2>
         <div>
-          <p class="principle">Una ilustración, un sello de cierre y una tarjeta muestran cómo la misma regla toma formas distintas.</p>
+          <p class="principle">Del posteo editorial al favicon, la identidad se adapta a soportes impresos y digitales.</p>
+          <fieldset>
+            <legend>Ver el kit gráfico</legend>
+            <input id="post-una-tinta" name="post" type="radio">
+            <label for="post-una-tinta">Una tinta</label>
+            <input id="post-con-color" name="post" type="radio" checked>
+            <label for="post-con-color">Con color</label>
+          </fieldset>
           <div class="direction-work">
             <figure>
-              <fieldset>
-                <legend>Ver el kit gráfico</legend>
-                <input id="post-una-tinta" name="post" type="radio">
-                <label for="post-una-tinta">Una tinta</label>
-                <input id="post-con-color" name="post" type="radio" checked>
-                <label for="post-con-color">Con color</label>
-                <div class="post">
-                  <span class="post-title">El mate pasa de mano en mano.</span>
-                  <img src="assets/direccion-grafica/manos-compartiendo-mate.png" alt="Dos manos se pasan un mate con bombilla" width="1536" height="1024" loading="lazy">
-                  <img class="direction-wordmark" src="assets/direccion-grafica/logotipo.svg" alt="" loading="lazy">
-                </div>
-              </fieldset>
+              <div class="post">
+                <span class="post-title">El mate pasa de mano en mano.</span>
+                <img src="assets/direccion-grafica/manos-compartiendo-mate.png" alt="Dos manos se pasan un mate con bombilla" width="1536" height="1024" loading="lazy">
+                <img class="direction-wordmark" src="assets/direccion-grafica/logotipo.svg" alt="" loading="lazy">
+              </div>
               <figcaption>
                 <h3>Posteo editorial</h3>
                 <p>Una ilustración sobre el ritual de compartir, con el titular en la parte superior.</p>
@@ -283,10 +283,10 @@
             </figure>
             <div class="direction-details">
               <figure>
-                <div class="closure">
-                  <div class="fold">
+                <div class="closure rotation-stage" data-rotation-stage data-angle="0" role="group" aria-label="Sobre giratorio. Usá las flechas izquierda y derecha para girar.">
+                  <div class="fold" data-rotation-model>
                     <div class="closure-mark">
-                      <img src="assets/secundarios/sello-circular.png" alt="Sello circular Yerbalia" width="532" height="550" loading="lazy">
+                      <img src="assets/secundarios/sello-circular.png" alt="Sello circular Yerbalia" width="532" height="550" loading="lazy" draggable="false">
                     </div>
                   </div>
                 </div>
@@ -308,6 +308,23 @@
               </figure>
             </div>
           </div>
+          <div class="direction-digital">
+            <figure>
+              <div class="favicon-preview">
+                <img src="assets/favicon.png" width="64" height="64" alt="" loading="lazy">
+                <span>Yerbalia</span>
+              </div>
+              <figcaption><h3>Favicon</h3></figcaption>
+            </figure>
+            <figure>
+              <img class="avatar-preview" src="assets/direccion-grafica/avatar-yerbalia.png" width="512" height="512"
+                   alt="Isotipo de Yerbalia en Verde Ilex sobre Cyan Medicinal" loading="lazy">
+              <figcaption>
+                <h3>Avatar para redes sociales</h3>
+                <a href="assets/direccion-grafica/avatar-yerbalia.png" download>Descargar avatar PNG</a>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="guide-row" id="packaging">
@@ -318,8 +335,8 @@
             <a class="pack-art-link" href="assets/packaging/yerbalia-frente.png">Ver el frente en detalle</a>
           </div>
           <figure class="pack-viewer">
-            <div class="pack-stage" data-pack-stage role="group" aria-label="Envase giratorio. Usá las flechas izquierda y derecha para girar.">
-              <div class="pack-model" data-pack-model>
+            <div class="pack-stage rotation-stage" data-rotation-stage data-angle="-24" role="group" aria-label="Envase giratorio. Usá las flechas izquierda y derecha para girar.">
+              <div class="pack-model" data-rotation-model>
                 <img class="pack-face pack-front" src="assets/packaging/yerbalia-frente.png"
                      width="1143" height="1482" alt="Frente del envase Yerbalia, variedad Presión Alta, 250 g" draggable="false">
                 <div class="pack-face pack-left pack-side" aria-hidden="true">
@@ -425,39 +442,40 @@
     preview.addEventListener('click', (event) => {
       if (event.target === preview) preview.close();
     });
-    const packStage = document.querySelector('[data-pack-stage]');
-    const packModel = document.querySelector('[data-pack-model]');
-    let packAngle = -24;
-    let packDrag;
+    for (const stage of document.querySelectorAll('[data-rotation-stage]')) {
+      const model = stage.querySelector('[data-rotation-model]');
+      let angle = Number(stage.dataset.angle);
+      let drag;
 
-    function rotatePack(angle) {
-      packAngle = Math.max(-65, Math.min(65, angle));
-      packModel.style.setProperty('--pack-angle', packAngle + 'deg');
+      function rotate(nextAngle) {
+        angle = Math.max(-65, Math.min(65, nextAngle));
+        model.style.setProperty('--rotation', angle + 'deg');
+      }
+
+      stage.addEventListener('keydown', (event) => {
+        const angles = { ArrowLeft: angle - 10, ArrowRight: angle + 10, Home: 0 };
+        if (!Object.hasOwn(angles, event.key)) return;
+        event.preventDefault();
+        rotate(angles[event.key]);
+      });
+
+      stage.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        drag = { id: event.pointerId, x: event.clientX, angle };
+        stage.setPointerCapture(event.pointerId);
+        stage.classList.add('is-dragging');
+      });
+      stage.addEventListener('pointermove', (event) => {
+        if (drag?.id !== event.pointerId) return;
+        rotate(drag.angle + (event.clientX - drag.x) * .55);
+      });
+      stage.addEventListener('lostpointercapture', () => {
+        drag = undefined;
+        stage.classList.remove('is-dragging');
+      });
+      stage.tabIndex = 0;
+      stage.classList.add('is-interactive');
     }
-
-    packStage.addEventListener('keydown', (event) => {
-      const angles = { ArrowLeft: packAngle - 10, ArrowRight: packAngle + 10, Home: 0 };
-      if (!Object.hasOwn(angles, event.key)) return;
-      event.preventDefault();
-      rotatePack(angles[event.key]);
-    });
-
-    packStage.addEventListener('pointerdown', (event) => {
-      if (!event.isPrimary || event.button !== 0) return;
-      packDrag = { id: event.pointerId, x: event.clientX, angle: packAngle };
-      packStage.setPointerCapture(event.pointerId);
-      packStage.classList.add('is-dragging');
-    });
-    packStage.addEventListener('pointermove', (event) => {
-      if (packDrag?.id !== event.pointerId) return;
-      rotatePack(packDrag.angle + (event.clientX - packDrag.x) * .55);
-    });
-    packStage.addEventListener('lostpointercapture', () => {
-      packDrag = undefined;
-      packStage.classList.remove('is-dragging');
-    });
-    packStage.tabIndex = 0;
-    packStage.classList.add('is-interactive');
   </script>
 </body>
 </html>
