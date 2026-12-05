@@ -196,7 +196,6 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 .idea-thumbnails--color { max-width: min(88%, 37rem); }
 .idea-sample img { width: 100%; background: var(--paper); }
 .idea-sample span { display: block; padding: .55rem; color: var(--ink); }
-.idea-palette { margin-top: 1.25rem; }
 .idea-sample:hover { border-color: var(--ink); }
 .idea-sample:focus-visible, .idea-lightbox button:focus-visible {
   outline: 2px solid var(--ink);
