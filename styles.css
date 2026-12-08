@@ -96,6 +96,7 @@ section.guide-row > h2 { color: var(--sky); }
   text-decoration: none;
 }
 .toolkit-download:hover { background: #fff; }
+.toolkit-contents { margin: .45rem 0 0; max-width: 65ch; color: var(--muted); font-size: .8rem; }
 .chapter-links a[aria-current="location"] {
   font-weight: 650;
   text-decoration-color: var(--sky);
@@ -457,9 +458,9 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 .rotation-stage.is-dragging { cursor: grabbing; }
 .rotation-stage:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .pack-model {
-  --pack-width: clamp(7rem, 16vw, 12rem);
-  --pack-height: calc(var(--pack-width) * 1482 / 1143);
-  --pack-depth: calc(var(--pack-width) * .28);
+  --pack-width: clamp(8rem, 18vw, 13.25rem);
+  --pack-height: calc(var(--pack-width) * 1115 / 860);
+  --pack-depth: calc(var(--pack-width) * 436 / 860);
   position: relative;
   width: var(--pack-width);
   height: var(--pack-height);
@@ -467,7 +468,7 @@ figcaption, .draft + .principle { margin-top: .55rem; }
   transform: rotateX(-9deg) rotateY(var(--rotation, -24deg));
   user-select: none;
 }
-.pack-face { position: absolute; display: block; backface-visibility: hidden; }
+.pack-face { position: absolute; display: block; max-width: none; backface-visibility: hidden; }
 .pack-front {
   inset: 0;
   width: 100%;
@@ -482,31 +483,18 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 }
 .pack-left {
   transform: rotateY(-90deg) translateZ(calc(var(--pack-width) / 2));
-  background: linear-gradient(#77bfdf 66.8%, #d9dcd9 66.8%);
 }
 .pack-right {
   transform: rotateY(90deg) translateZ(calc(var(--pack-width) / 2));
-  background: linear-gradient(#79c5e7 66.8%, #e2e5e1 66.8%);
 }
-.pack-side {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .7em;
-  padding: calc(var(--pack-height) * .13) calc(var(--pack-depth) * .09) 0;
-  text-align: center;
-  font-size: clamp(.28rem, .57vw, .46rem);
-  line-height: 1.35;
-}
-.pack-side img { width: 72%; margin-bottom: .55em; }
-.pack-side strong { font-size: 1.16em; }
-.pack-side span { border-top: 1px solid rgb(25 63 66 / 36%); padding-top: .65em; }
 .pack-top {
   top: calc((var(--pack-height) - var(--pack-depth)) / 2);
   width: 100%;
   height: var(--pack-depth);
   transform: rotateX(90deg) translateZ(calc(var(--pack-height) / 2));
   background: var(--sky);
+  object-fit: contain;
+  object-position: center bottom;
 }
 @media (max-width: 54rem) { .pack-layout { grid-template-columns: 1fr; } }
 
