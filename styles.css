@@ -82,6 +82,12 @@ section.guide-row > h2 { color: var(--sky); }
   padding-inline-start: 1.5rem;
 }
 .chapter-links a { display: block; padding-block: .6rem; text-underline-offset: .22em; }
+.toolkit {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: .45rem;
+}
 .toolkit-download {
   display: inline-flex;
   align-items: center;
@@ -96,7 +102,7 @@ section.guide-row > h2 { color: var(--sky); }
   text-decoration: none;
 }
 .toolkit-download:hover { background: #fff; }
-.toolkit-contents { margin: .45rem 0 0; max-width: 65ch; color: var(--muted); font-size: .8rem; }
+.toolkit-contents { grid-column: 1 / -1; margin: 0; text-align: left; max-width: 65ch; color: var(--muted); font-size: .8rem; }
 .chapter-links a[aria-current="location"] {
   font-weight: 650;
   text-decoration-color: var(--sky);
@@ -332,8 +338,8 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 }
 #aplicaciones .post-title {
   display: block;
-  font-size: clamp(1.6rem,11cqw,4.6rem);
-  max-width: 11ch;
+  font-size: min(10cqw, 4.6rem);
+  max-width: 82%;
   margin: 12% 0 0 9%;
 }
 #aplicaciones .post img:not(.direction-wordmark) {
@@ -411,7 +417,7 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 #aplicaciones .insert-title {
   display: block;
   font-size: 12cqw;
-  max-width: 8ch;
+  max-width: 72%;
 }
 #aplicaciones .insert .direction-wordmark {
   position: absolute;
@@ -426,10 +432,10 @@ figcaption, .draft + .principle { margin-top: .55rem; }
   width: 18%;
 }
 #aplicaciones :is(.post-title, .insert-title) {
-  font-family:  Georgia, serif;
-  font-weight:  400;
-  letter-spacing:  -.055em;
-  line-height:  1;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.05;
 }
 #aplicaciones figcaption h3 {
   margin:  0;
@@ -513,11 +519,11 @@ figcaption, .draft + .principle { margin-top: .55rem; }
   max-width: 15rem;
   min-height: 7rem;
   object-fit: contain;
-  object-position: left center;
+  object-position: left top;
 }
 .type-specimen {
   display: grid;
-  align-content: center;
+  align-content: start;
   min-height: 7rem;
   color: var(--ink);
   font: 400 1rem/1.25 "Bricolage Grotesque", system-ui, sans-serif;
