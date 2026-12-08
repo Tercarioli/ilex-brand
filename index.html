@@ -333,7 +333,7 @@
             <a class="pack-art-link" href="assets/packaging/yerbalia-frente.png">Ver el frente en detalle</a>
           </div>
           <figure class="pack-viewer">
-            <div class="pack-stage rotation-stage" data-rotation-stage data-angle="-24" role="group" aria-label="Envase giratorio. Usá las flechas izquierda y derecha para girar.">
+            <div class="pack-stage rotation-stage" data-rotation-stage data-angle="-24" data-tilt="-9" role="group" aria-label="Envase giratorio. Usá las flechas para girar e inclinar el pack.">
               <div class="pack-model" data-rotation-model>
                 <img class="pack-face pack-front" src="assets/packaging/yerbalia-frente.png"
                      width="860" height="1115" alt="Frente del envase Yerbalia, variedad Presión Alta, 250 g" draggable="false">
@@ -450,29 +450,40 @@
     for (const stage of document.querySelectorAll('[data-rotation-stage]')) {
       const model = stage.querySelector('[data-rotation-model]');
       let angle = Number(stage.dataset.angle);
+      const canTilt = stage.hasAttribute('data-tilt');
+      const initialTilt = Number(stage.dataset.tilt);
+      let tilt = initialTilt;
       let drag;
 
-      function rotate(nextAngle) {
+      function rotate(nextAngle, nextTilt = tilt) {
         angle = Math.max(-65, Math.min(65, nextAngle));
         model.style.setProperty('--rotation', angle + 'deg');
+        if (canTilt) {
+          tilt = Math.max(-75, Math.min(25, nextTilt));
+          model.style.setProperty('--tilt', tilt + 'deg');
+        }
       }
 
       stage.addEventListener('keydown', (event) => {
         const angles = { ArrowLeft: angle - 10, ArrowRight: angle + 10, Home: 0 };
-        if (!Object.hasOwn(angles, event.key)) return;
+        const tilts = { ArrowUp: tilt - 10, ArrowDown: tilt + 10, Home: initialTilt };
+        const rotates = Object.hasOwn(angles, event.key);
+        const tiltsPack = canTilt && Object.hasOwn(tilts, event.key);
+        if (!rotates && !tiltsPack) return;
         event.preventDefault();
-        rotate(angles[event.key]);
+        rotate(angles[event.key] ?? angle, tilts[event.key] ?? tilt);
       });
 
       stage.addEventListener('pointerdown', (event) => {
         if (!event.isPrimary || event.button !== 0) return;
-        drag = { id: event.pointerId, x: event.clientX, angle };
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, angle, tilt };
         stage.setPointerCapture(event.pointerId);
         stage.classList.add('is-dragging');
       });
       stage.addEventListener('pointermove', (event) => {
         if (drag?.id !== event.pointerId) return;
-        rotate(drag.angle + (event.clientX - drag.x) * .55);
+        rotate(drag.angle + (event.clientX - drag.x) * .55,
+          drag.tilt + (event.clientY - drag.y) * .55);
       });
       stage.addEventListener('lostpointercapture', () => {
         drag = undefined;

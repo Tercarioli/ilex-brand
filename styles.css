@@ -448,13 +448,19 @@ figcaption, .draft + .principle { margin-top: .55rem; }
 .pack-stage {
   display: grid;
   place-items: center;
-  min-height: clamp(18rem, 28vw, 24rem);
+  min-height: clamp(21.6rem, 33.6vw, 28.8rem);
   overflow: hidden;
   perspective: 55rem;
-  background: radial-gradient(ellipse at 50% 40%, var(--paper), #e9ece6);
-  border: 1px solid var(--line);
+  --corner-dot: radial-gradient(circle, var(--muted) 0 1.5px, transparent 2px);
+  background:
+    var(--corner-dot) top left / 1rem 1rem no-repeat,
+    var(--corner-dot) top right / 1rem 1rem no-repeat,
+    var(--corner-dot) bottom left / 1rem 1rem no-repeat,
+    var(--corner-dot) bottom right / 1rem 1rem no-repeat,
+    radial-gradient(ellipse at 50% 40%, var(--paper), #e9ece6);
 }
 .rotation-stage.is-interactive { cursor: grab; touch-action: pan-y; }
+.rotation-stage[data-tilt].is-interactive { touch-action: none; }
 .rotation-stage.is-dragging { cursor: grabbing; }
 .rotation-stage:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .pack-model {
@@ -465,7 +471,7 @@ figcaption, .draft + .principle { margin-top: .55rem; }
   width: var(--pack-width);
   height: var(--pack-height);
   transform-style: preserve-3d;
-  transform: rotateX(-9deg) rotateY(var(--rotation, -24deg));
+  transform: rotateX(var(--tilt, -9deg)) rotateY(var(--rotation, -24deg));
   user-select: none;
 }
 .pack-face { position: absolute; display: block; max-width: none; backface-visibility: hidden; }
